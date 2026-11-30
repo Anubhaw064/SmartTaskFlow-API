@@ -1,15 +1,15 @@
+
 package com.smarttaskflow.controller;
 
 import com.smarttaskflow.model.TaskStatus;
 import com.smarttaskflow.model.Task;
 import com.smarttaskflow.model.TaskPriority;
 import com.smarttaskflow.service.TaskService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 import org.springframework.format.annotation.DateTimeFormat;
-
 import java.util.List;
-
 
 @RestController
 @RequestMapping("/tasks")
@@ -27,7 +27,7 @@ public class TaskController {
     }
 
     @PostMapping
-    public Task createTask(@RequestBody Task task) {
+    public Task createTask(@Valid @RequestBody Task task) {
         return service.createTask(task);
     }
 
@@ -41,10 +41,12 @@ public class TaskController {
                              @RequestParam TaskStatus status) {
         return service.updateStatus(id, status);
     }
+
     @GetMapping("/priority/{priority}")
     public List<Task> getTasksByPriority(@PathVariable TaskPriority priority) {
         return service.getTasksByPriority(priority);
     }
+
     @GetMapping("/deadline")
     public List<Task> getTasksByDeadline(
             @RequestParam

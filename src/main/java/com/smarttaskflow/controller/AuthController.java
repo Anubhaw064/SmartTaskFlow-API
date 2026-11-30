@@ -1,8 +1,10 @@
+
 package com.smarttaskflow.controller;
 
 import com.smarttaskflow.entity.User;
 import com.smarttaskflow.security.JwtUtil;
 import com.smarttaskflow.service.AuthService;
+import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,13 +20,15 @@ public class AuthController {
     private JwtUtil jwtUtil;
 
     @PostMapping("/signup")
-    public User signup(@RequestBody User user) {
+    public User signup(@Valid @RequestBody User user) {
         return authService.register(user);
     }
 
     @PostMapping("/login")
-    public String login(@RequestBody User user) {
-        User loggedUser = authService.login(user.getUsername(), user.getPassword());
+    public String login(@Valid @RequestBody User user) {
+        User loggedUser = authService.login(
+                user.getUsername(), user.getPassword());
+
         return jwtUtil.generateToken(loggedUser.getUsername());
     }
 }
